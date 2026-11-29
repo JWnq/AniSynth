@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PX–16">
+<meta name="apple-mobile-web-app-title" content="Drumcomputer">
 <meta name="theme-color" content="#ecebe7">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<title>PX–16 Rhythm</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Taschen-Drumcomputer</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* VOICE: playful, precise hardware — a toy built by engineers
    IDEA: a pocket calculator that became a drum machine
@@ -22,7 +21,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#121211;--ink:#ecebe7;--mut:#a3a39e}}
 :root[data-theme=light]{color-scheme:light;--bg:#ecebe7;--ink:#1b1b1a;--mut:#62625e}:root[data-theme=dark]{color-scheme:dark;--bg:#121211;--ink:#ecebe7;--mut:#a3a39e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,4vw,48px) max(4vw,12px)}
 header{max-width:900px;margin:0 auto 22px}
 h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
@@ -66,7 +65,7 @@ header p{margin:0;color:var(--mut);max-width:60ch}
 .man h2{font-size:17px;margin:18px 0 4px}
 .man p{margin:0;color:var(--mut)}
 .man b{color:var(--ink);font-weight:600}
-kbd{font:600 13px Archivo,sans-serif;border:1px solid rgba(128,128,128,.45);border-radius:4px;padding:0 5px}
+kbd{font:600 13px "DM Sans",sans-serif;border:1px solid rgba(128,128,128,.45);border-radius:4px;padding:0 5px}
 @supports not (aspect-ratio:1){.lcd{height:118px}.b{height:72px}}
 .err{display:none;max-width:410px;margin:14px auto 0;padding:10px 14px;border-radius:10px;background:#ff5a1f;color:#fff;font-size:14px}
 @media (prefers-reduced-motion:reduce){.b{transition:none}}
@@ -75,15 +74,15 @@ kbd{font:600 13px Archivo,sans-serif;border:1px solid rgba(128,128,128,.45);bord
 <body>
 <div class="band">
 <header>
- <p style="margin:0 0 10px;font-size:15px"><a href="../" style="color:inherit">← AniSynth</a></p>
- <h1>PX–16 Rhythm</h1>
- <p>Ein Taschen-Drumcomputer im Browser: 16 synthetische Sounds, 16 Patterns, 16 Punch-in-Effekte, Parameter-Locks pro Step.</p>
+ <p style="margin:0 0 10px;font-size:15px"><a href="../" style="color:inherit">← Tierpad</a></p>
+ <h1>Taschen-Drumcomputer</h1>
+ <p>Im Browser gespielt: 16 synthetische Sounds, 16 Patterns, 16 Punch-in-Effekte, Parameter-Locks pro Step.</p>
 </header>
 
 <div class="dev" id="dev">
  <span class="sc" style="left:9px;top:9px"></span><span class="sc" style="right:9px;top:9px"></span>
  <span class="sc" style="left:9px;bottom:9px"></span><span class="sc" style="right:9px;bottom:9px"></span>
- <div class="brand"><span><b>px–16</b> rhythm</span><span class="grill" aria-hidden="true"></span></div>
+ <div class="brand"><span><b>rhythm</b> pocket</span><span class="grill" aria-hidden="true"></span></div>
  <div class="top">
   <div class="lcd"><canvas id="lcd" aria-label="Display"></canvas></div>
   <div class="knobs">
@@ -153,9 +152,9 @@ function fresh(){
  set(1,0,[0,4,8,12]);set(1,4,[4,12]);set(1,7,[2,6,10,14]);set(1,6,[1,5,9,13]);set(1,14,[2,6,10,14],[.5,.5,.583,.417]);set(1,10,[7,15]);
  set(2,1,[0,3,6,10]);set(2,3,[4,12]);set(2,6,[...Array(16).keys()]);set(2,13,[15]);set(2,11,[9,11]);set(2,15,[2,8],[.5,.71]);
  s.prm[14]=[.5,.4];return s}
-let S=null;try{S=JSON.parse(localStorage.getItem('px16'));if(!S||!S.p||S.p.length!==16)S=null}catch(e){S=null}
+let S=null;try{S=JSON.parse(localStorage.getItem('drumcomputer')||localStorage.getItem('px'+'16'));if(!S||!S.p||S.p.length!==16)S=null}catch(e){S=null}
 S=S||fresh();
-let svT;const save=()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('px16',JSON.stringify(S))}catch(e){}},400)};
+let svT;const save=()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('drumcomputer',JSON.stringify(S))}catch(e){}},400)};
 
 /* ---------- audio ---------- */
 let ac,bus,crush,lp,hp,dly,fb,send,noiseBuf,lastOpen=null;const DC={};
@@ -326,11 +325,11 @@ function critter(ox,oy){const u=4,now=performance.now(),fresh=now-hitAt<150;
  const lift=playing&&sw;R(2,10,2,lift?1:2,INK);R(6,10,2,lift?2:1,INK);
  if(fx)for(let k=0;k<4;k++){const a=(step*1.7+k*1.57);R(5+Math.cos(a)*7,5+Math.sin(a)*6,1,1,INK)}}
 function draw(){const sx=cv.width/LW,sy=cv.height/LH;cx.setTransform(sx,0,0,sy,0,0);cx.fillStyle=BG;cx.fillRect(0,0,LW,LH);
- cx.fillStyle=INK;cx.font='600 12px Archivo,sans-serif';cx.textBaseline='top';cx.textAlign='left';
+ cx.fillStyle=INK;cx.font='600 12px "DM Sans",sans-serif';cx.textBaseline='top';cx.textAlign='left';
  cx.fillText((playing?'▶ play':'■ stop')+(wMode?' · write':''),9,7);cx.textAlign='right';cx.fillText(S.bpm+' bpm',192,7);cx.textAlign='left';
  const L=lcdVal(),str=String(L.v).padStart(3,' ').slice(-3);
  cx.save();cx.translate(4,0);cx.transform(1,0,-.08,1,0,0);for(let i=0;i<3;i++)digit(str[i],10+i*33,26,26,44,5);cx.restore();
- cx.font='600 13px Archivo,sans-serif';cx.fillText(String(L.label).slice(0,22),9,77);
+ cx.font='600 13px "DM Sans",sans-serif';cx.fillText(String(L.label).slice(0,22),9,77);
  critter(148,34);
  const one=wMode||mod==='sound';
  for(let i=0;i<16;i++){const on=one?S.p[cur][cs][i]:S.p[cur].some(r=>r[i]),x=9+i*11.6;

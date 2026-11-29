@@ -1,0 +1,7 @@
+/* Schriften liegen im Repository, damit beim Aufruf keine Verbindung zu Google entsteht.
+   Alle Schriften stehen unter der SIL Open Font License 1.1 (siehe OFL-*.txt). */
+@font-face{font-family:"Roboto";src:url(roboto-var.woff) format("woff");font-weight:100 900;font-stretch:75% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(dmsans-var.woff) format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(archivoblack.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Anonymous Pro";src:url(AnonymousPro-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Anonymous Pro";src:url(AnonymousPro-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
